@@ -2,7 +2,11 @@
 
 Author: Michaël Perreault
 
-Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences. Assuming the Riemann hypothesis (RH), every run of one sign of c_n has length at most 593, improving the bound 621 of the [previous paper](https://github.com/mik-tf/keiper-li-sign-runs). The companion torus problem, where the phases of the cosines in the zero formula are free, has value between 589 and 593. Under RH and an independence hypothesis on the zero angles, the torus value equals the longest run of c_n, and runs of 589 values of each sign occur with positive lower density. A duality theorem shows that a finite certificate exists exactly above the torus value. Each result carries its hypotheses and its label (proved, certified, conditional or numerical) in the paper.
+Version 1.3.0, 2026-11-30.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24517615.svg)](https://doi.org/10.5281/zenodo.24517615)
+
+Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences. Assuming the Riemann hypothesis (RH), every run of one sign of c_n has length at most 592, improving the bound 621 of the [previous paper](https://github.com/mik-tf/keiper-li-sign-runs). The companion torus problem, where the phases of the cosines in the zero formula are free, has value between 589 and 592. Under RH and an independence hypothesis on the zero angles, the torus value equals the longest run of c_n, and runs of 589 values of each sign occur with positive lower density. A duality theorem shows that a finite certificate exists exactly above the torus value. The upper bound 592 uses a cover that conditions on the phases of the first two zeros (Lemma wb2, certificates C7 and C8). Each result carries its hypotheses and its label (proved, certified, conditional or numerical) in the paper.
 
 Paper: [the-longest-sign-run-of-keiper-li-second-differences-a-torus-problem-and-its-dual.pdf](the-longest-sign-run-of-keiper-li-second-differences-a-torus-problem-and-its-dual.pdf) (source: [paper.md](paper.md)). Appendix B of the paper lists every certificate and the command that reproduces it.
 
@@ -28,9 +32,11 @@ python3 certify_comb_rob.py z2000.json 534 6 sine 1400 robust OUT/cert_c3_K1400.
 python3 certify_tail_c4.py z2000.json inputs_c1_589.json inputs_c4_200000.json OUT/cert_c4_589_G200000.json
 python3 crosscheck_c5.py . --c1-inputs inputs_c1_589.json --c1-cert cert_c1_torus589.json --c4-cert cert_c4_589_G200000.json --json OUT/crosscheck_c5_589.json
 python3 certify_c6.py z2000.json 594 vectors_c2.json OUT/cert_c6_L594.json --jobs 4
+python3 certify_c7.py z2000.json c7c8-593-v2/in593.json OUT/c7_out.json --jobs 2
+python3 certify_c8.py z2000.json c7c8-593-v2/in593_c8.json OUT/c8_out.json --jobs 2
 ```
 
-C1 certifies Theorem T3 (window 589), C2 and C6 (an independent exact rational check) Theorem T4 (window 594), C3 Theorem T7, C4 Theorem T6, and C5 is a floating point cross-check, not a certificate. Each takes from seconds to a few minutes; the exact timings, the inputs that must fail (`broken/`) and their logs (`runs/`) are listed in Appendix B. Figure data: `python3 make_figure_data_p3.py` reads only archived files.
+C1 certifies Theorem T3 (window 589), C2 and C6 (an independent exact rational check) Theorem T4 (window 594), C7 and C8 (an independent exact rational check; inputs made by `make_inputs_c7.py`, archived in `code/c7c8-593-v2/`) Theorem T4' (window 593, runs of at most 592), C3 Theorem T7, C4 Theorem T6, and C5 is a floating point cross-check, not a certificate. Each takes from seconds to a few minutes; the exact timings, the inputs that must fail (`broken/`) and their logs (`runs/`) are listed in Appendix B. Figure data: `python3 make_figure_data_p3.py` reads only archived files.
 
 The run records of C4 (`code/runs/res_c4_*.json`, `code/cert_c4_*.json`) carry `nt_bound_sha256` 0fb58a98b3b6a643e30dc3bd948efbc76724bae2eadd8624badde4161a1dc280, the sha256 of `code/nt_bound.py` as shipped. The C4 runs themselves used the version with sha256 cd410e339370b5a5eea79cb3531fb5cf6c11118f421646105ec64a41e1624ab7; the two differ only in one removed docstring sentence (identical syntax trees once docstrings are removed), and the records were updated to the shipped sha. `script_sha256` is unchanged.
 

@@ -1,5 +1,7 @@
 # Lean 4 certificates for paper 3: T7 (L = 534) and T4 (runs at most 593)
 
+Scope: these certificates cover T7 and T4 (runs at most 593). They do not cover T4' (runs at most 592, Lemma wb2): that bound rests on the certificates C7 and C8 only.
+
 ## Trust table
 | theorem | statement | axioms (`#print axioms`) | what is trusted beyond Lean kernel and Mathlib |
 |---|---|---|---|

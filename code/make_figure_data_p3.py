@@ -66,6 +66,6 @@ W("fig3-bracket.dat", "name K value kind (run lengths; kind: cert or num)", [
   ["lower_C1", str(c1["K"]), str(c1["L"]), "cert"],
   ["upper_C3", "1400", "533", "cert"],
   ["upper_C3", "2000", "533", "cert"],
-  ["upper_C2", str(c2["zeros_used"]), str(c2["L"] - 1), "cert"],
+  ["upper_C7", "2000", "592", "cert"],   # C7 (code/c7c8-593-v2/c7_out.json, window 593); C2 gave 593
   ["search_robust", "1400", "477", "num"],
   ["search_robust", "2000", "489", "num"]])
