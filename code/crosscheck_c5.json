@@ -107,7 +107,7 @@
   "diff_safe_side": 7.96569495e-09,
   "float": 5.73837392e-07,
   "gamma_5e4_float_margin_is_negative": true,
-  "name": "C4 margin at Gamma=1e5",
+  "name": "C4 margin at Gamma=100000",
   "ok": true,
   "radius": 2.56717803e-08,
   "safe_side": true
