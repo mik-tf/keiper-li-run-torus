@@ -9,7 +9,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>Let c<sub>n</sub> = &lambda;<sub>n+1</sub> &minus; 2&lambda;<sub>n</sub> + &lambda;<sub>n&minus;1</sub> be the second differences of the Li coefficients. Assuming the Riemann hypothesis, every run of one sign of c<sub>n</sub> has length at most 592, improving the bound 621 of a previous paper. The companion torus problem, with free phases in the zero formula, has value between 589 and 592; under an independence hypothesis on the zero angles it equals the longest run of c<sub>n</sub>, and runs of 589 values of each sign occur with positive lower density. A duality theorem shows that a finite certificate exists exactly above the torus value. The upper bound 592 uses a cover on the phases of the first two zeros (certified in ball arithmetic and checked again in exact rational arithmetic). The constants are certified in ball arithmetic and the code is public.</p>",
+  "description": "<p>Let c<sub>n</sub> = &lambda;<sub>n+1</sub> &minus; 2&lambda;<sub>n</sub> + &lambda;<sub>n&minus;1</sub> be the second differences of the Li coefficients. Assuming the Riemann hypothesis, every run of one sign of c<sub>n</sub> has length at most 592, improving the bound 621 of a previous paper. The companion torus problem, with free phases in the zero formula, has value between 589 and 592: the upper bound is conditional on RH, and the lower bound 589 is conditional on RH and on a trusted count of the first 1400 zeros. Under RH and the independence of &pi; and the zero angles over the rationals (hypothesis LI<sub>&theta;</sub>), the torus value equals the longest run of c<sub>n</sub>, so the bracket is two-sided for c<sub>n</sub> only then. Under RH, the trusted zero count and LI<sub>&theta;</sub> for the zeros up to height 2&middot;10<sup>5</sup>, runs of 589 values of each sign occur with positive lower density, using an explicit zero-counting bound of Bellotti and Wong. A duality theorem shows that a finite certificate exists exactly above the torus value. The upper bound 592 uses a cover on the phases of the first two zeros (certified in ball arithmetic and checked again in exact rational arithmetic). The constants of the certified results are certified in ball arithmetic, each under the hypotheses stated for its result, and the code is public. Version 1.3.2 corrects two statements of version 1.3.1; see the Version history.</p>",
   "keywords": [
     "Keiper-Li coefficients",
     "Li's criterion",
@@ -33,5 +33,5 @@
       "resource_type": "publication-article"
     }
   ],
-  "version": "1.3.1"
+  "version": "1.3.2"
 }

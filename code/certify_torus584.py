@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1: certificate that the torus has a strict window of L = 584 (paper 3, T3).
+"""C1: certificate that the torus has a strict window of L = 584 (T3).
 
 Claim certified: for the stored phases x_1..x_K (K = 1400, exact integers over 2^40) and every j = 0..L-1,
   F(j) + T cos(min(|j - c| theta_up, pi)) > 0,   F(j) = sum_{k<=K} 2 w_k cos(j theta_k + x_k),

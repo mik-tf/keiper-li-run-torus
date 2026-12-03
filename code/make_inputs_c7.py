@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""P3 bracket step 2: build the C7 inputs file (papers/keiper-li-run-torus/code/certify_c7.py) from step A's point files.
+"""Build the C7 inputs file (certify_c7.py, two-phase cover, Lemma wb2) from the point files of the numerical search.
 NUMERICAL side only: how the vectors were found does not matter to the proof; certify_c7.py rechecks everything from the integers written here.
 Usage: make_inputs_c7.py STEP2A_DIR OUT.json [--c8 OUT_C8.json; default OUT with _c8 before .json] [--L 593] [--nk 512] [--np 64] [--jk1 338] [--jk2 347] [--bk1 313] [--bk2 379] [--stride 4]
-Point files (p3_vec593.py, cp_exact.py with `a`): v2_KKK_JJ.json (box: x_1 = 2 pi k / nk centre, x_2 = -pi + 2 pi (j+1)/np) and v1_KKK.json (arc).
+Point files (written by the search scripts, which are not shipped): v2_KKK_JJ.json (box: x_1 = 2 pi k / nk centre, x_2 = -pi + 2 pi (j+1)/np) and v1_KKK.json (arc).
 Weights: negative entries clamped to 0, then a_j -> floor(a_j 2^50 / max_j a_j) exactly (Fraction); refuses L != 593 entries, no positive entry, a missing point.
 Edges (integers over 2^40, pi from 50 digits, so rounding is irrelevant, the integers are what count): x_1 column edges 2 pi (k - 1/2) / nk
 for k = jk1 .. jk2 + 1 (shared); x_2 edges a_0 + i * 2 pi / np with a_0 = -pi + pi / np and the last edge raised to >= a_0 + ceil(2 pi 2^40) + 1

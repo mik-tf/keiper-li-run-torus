@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """C8: independent exact second checker for the two-phase cover at window L = 593.
 
-Written from Lemma wb2 and the plan research/p3-bracket-step2-plan.md (sections
-1 to 3), not from certify_c7.py or certify_c2.py. The transcendental enclosures
+Written from Lemma wb2 of this paper (its statement and
+proof), not from certify_c7.py or certify_c2.py. The transcendental enclosures
 (arctan, pi, log, the unit-vector table) are copied from C6, which is itself
 independent of Arb. Python integers and fractions.Fraction only: no python-flint,
 no mpmath, no float in any decision. cos and sin of the rational box ends come
@@ -387,7 +387,7 @@ class Refused(Exception):
 
 
 def source_hash(vecs):
-    """as scripts/bracket/make_inputs_c7.py source_hash: sha256 of json [[id, a], ...] over arcs then boxes."""
+    """as make_inputs_c7.py source_hash: sha256 of json [[id, a], ...] over arcs then boxes."""
     src = [[v["id"], v["a"]] for v in vecs]
     return hashlib.sha256(json.dumps(src, separators=(",", ":")).encode()).hexdigest()
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C4: certificate for T6 (paper 3): runs of 584 under RH and LI_theta up to Gamma, with the zeros beyond 1400 handled by an
+"""C4: certificate for T6: runs of 584 under RH and LI_theta up to Gamma, with the zeros beyond 1400 handled by an
 explicit N(T) bound (Bellotti-Wong arXiv:2412.15470 v2, Theorem 1.1, second estimate; see nt_bound.py, constants exact rationals).
 
 Claim certified: for the stored phases x_1..x_1400 of C1 (inputs_c1.json) and every j = 0..L-1,
@@ -9,7 +9,7 @@ Zeros with gamma in (gamma_1400, G] (K' - 1400 of them, K' = N(G)) are placed at
 T_K - (mass of zeros beyond G) >= T_K - T_G and each cos(min(|j-c| theta_k, pi)) >= cos(min(|j-c| theta_up, pi)) because
 theta_k <= theta_up (gamma_k >= lower end of I_1401, Lemma zeros (b)); zeros beyond G are adversarial: contribute >= -T_G.
 Needs G > upper end of I_1400 (indeed G > lower end of I_1401), checked.
-Box and density (Lemma box, Lemma weyl of paper 2): moving all K' phases by at most r changes the sum by at most r * sum 2 w_k <= r * C,
+Box and density (Lemma box, Lemma weyl of the sign-runs paper): moving all K' phases by at most r changes the sum by at most r * sum 2 w_k <= r * C,
 C = 2 + Euler - log 4 pi = sum over ALL zeros of 2 w; so r = m_lower / C works (conservative: uses C instead of the partial sum).
 Under LI_theta up to G the density of the set of M with a run of L positive values is >= (r/pi)^K', K' <= upper bound of N(G).
 Guard: T_G_used must be >= the upper end of the T_G recomputed from the cited constants, else refuse ("GUARD REFUSES").

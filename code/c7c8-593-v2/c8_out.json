@@ -2,24 +2,24 @@
  "purpose": "proof",
  "certificate": "C8",
  "status": "PASS",
- "run_utc": "2026-11-30T15:06:27Z",
+ "run_utc": "2026-12-02T07:44:08Z",
  "code": {
-  "commit": "8205e35f52f8d986ca1e7b8f028b50edb059b1c2",
+  "commit": "b199b9ff401447223698020f5c888ebea5b2279f",
   "script_dirty": false
  },
- "script_sha256": "8af8d25effbd9c455f0464bf9e5a59e68c95885d1d57835169d6eccaac264bf2",
+ "script_sha256": "8ae232b58d1227b5c5801c37fe9f67a2c3f20dd10974bd57ca5356cee8ad803d",
  "inputs_sha256": {
   "zeros": "22b58dc39aec60482f13855e893b3674c531ada620cd308046daddc7353e57bb",
   "inputs": "55519192178c7bcacfb854a9d4ec8eb61e76cdd73d9570c9210ff354851abfb2"
  },
  "argv": [
-  "run593/z2000.json",
-  "run593/in593_c8.json",
-  "run593/c8_out.json",
+  "papers/keiper-li-run-torus/code/z2000.json",
+  "papers/keiper-li-run-torus/code/c7c8-593-v2/in593_c8.json",
+  "../out/c8_out.json",
   "--jobs",
   "2"
  ],
- "reason": "max rho 0.9998678672  max box ratio 0.9811550917  W_up 8.8467899139e-04  640 boxes 809 vectors 31.3s",
+ "reason": "max rho 0.9998678672  max box ratio 0.9811550917  W_up 8.8467899139e-04  640 boxes 809 vectors 38.3s",
  "result": {
   "L": 593,
   "vectors": 809,
@@ -14370,11 +14370,11 @@
     "status": "PASS"
    }
   ],
-  "time_sums_s": 17.1,
-  "time_total_s": 31.26,
+  "time_sums_s": 23.17,
+  "time_total_s": 38.31,
   "jobs": 2,
-  "peak_rss_kb_self": 32468,
-  "python_version": "3.12.16"
+  "peak_rss_kb_self": 39036,
+  "python_version": "3.14.4"
  },
- "time_total_s": 31.26
+ "time_total_s": 38.31
 }

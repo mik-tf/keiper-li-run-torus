@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""C5: second implementation cross-check of the certificates C1 to C4 of paper 3. NOT a proof.
+"""C5: second implementation cross-check of the certificates C1 to C4 of this paper. NOT a proof.
 
-Written from the definitions in the plan and the certificate statements, with NO import of, and no code taken from, the certify_*
+Written from the definitions in the paper and the certificate statements, with NO import of, and no code taken from, the certify_*
 scripts and no Arb. numpy longdouble for the sums, mpmath (40 digits) for the constants. It reads only stored data: the zero
 midpoints (z2000.json), the integer phases and weights (inputs_c1.json, vectors_c2.json, the weights in cert_c3_*.json) and the
 certified values in cert_*.json.
@@ -10,7 +10,7 @@ Definitions used (w_k = 1/(1/4 + g_k^2), theta_k = 2 atan(1/(2 g_k)), C = 2 + Eu
   C2  per vector a (window 594): rho = (sum_{k=2..2000} 2 w_k |A(theta_k)| + W S) / (2 w_1 |A(theta_1)|), A(t) = sum a_j e^{ijt},
       W = C - 2 sum_{k<=2000} w_k, S = sum a_j; arc = phi0 +- acos(rho), phi0 = -arg A(theta_1) - pi; union of arcs mod 2 pi.
   C3  closed form R = [sum_{k=2..K} 2 w_k (|A(alpha_k)| + S theta_k/2) - T_K S] / (2 w_1 cos(theta_1/2) S), alpha_k = P_1 theta_k,
-      P_1 = 2 pi / theta_1; and the sup over u of R(u) = (sum_{k>=2} 2 w_k |B_k| - T_K S) / Z_1(u) by exact pieces (as paper 2's
+      P_1 = 2 pi / theta_1; and the sup over u of R(u) = (sum_{k>=2} 2 w_k |B_k| - T_K S) / Z_1(u) by exact pieces (as the sign-runs paper's
       crosscheck_comb.py), compared cell by cell with the certified cell bounds.
   C4  min_j [F(j) + (T_K - T_G) cos(...)] - T_G, T_G = 2[-(M(G) - e(G)) f(G) + I_M + I_e] (the derivation in nt_bound.py's header,
       rewritten here), M(t) = (t/2pi) log(t/(2 pi e)), e(t) = a log t + b loglog t + c.

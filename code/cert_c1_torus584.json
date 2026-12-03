@@ -2,8 +2,8 @@
  "purpose": "proof",
  "certificate": "C1",
  "status": "PASS",
- "run_utc": "2026-11-24T16:51:13Z",
- "script_sha256": "0825954ce012243f90161add74ec0f599a5bf8be7b5fbca0e1518a6d94ebe8d2",
+ "run_utc": "2026-12-02T07:43:48Z",
+ "script_sha256": "ebc4cc85bfab20ebec5c5b30a2a2ef7df15664572b7f0f11107fd2203eb681c7",
  "inputs_sha256": {
   "zeros": "22b58dc39aec60482f13855e893b3674c531ada620cd308046daddc7353e57bb",
   "inputs": "8fede80764722659dbcdc83d80c01636db369eafbc05d39288ed8fc388590993"
@@ -25,10 +25,10 @@
  },
  "prec_bits": 128,
  "python_flint_version": "0.9.0",
- "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
- "argv": "certify_torus584.py z2000.json inputs_c1.json res_c1.json",
- "time_zeros_s": 3.071388006210327,
- "time_sums_s": 3.4089646339416504,
- "time_total_s": 6.526785612106323,
- "peak_rss_kb_self": 32304
+ "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+ "argv": "papers/keiper-li-run-torus/code/certify_torus584.py papers/keiper-li-run-torus/code/z2000.json papers/keiper-li-run-torus/code/inputs_c1.json ../out/cert_c1_torus584.json",
+ "time_zeros_s": 3.578280210494995,
+ "time_sums_s": 2.723757743835449,
+ "time_total_s": 6.3374199867248535,
+ "peak_rss_kb_self": 33248
 }

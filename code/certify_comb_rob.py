@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C3 (paper 3, T7): robust-tail variant of the Theorem A trough-comb certificate (copy of paper 2's certify_comb.py, changes marked C3).
+"""C3 (T7): robust-tail variant of the Theorem A trough-comb certificate (copy of the sign-runs paper's certify_comb.py, changes marked C3).
 
 Claim certified in mode 'robust': Lc(K) < L, i.e. there is no x on the K-torus with F_x^K(j) > T_K for all j in a window of L
 consecutive indices, F_x^K(j) = sum_{k<=K} 2 w_k cos(j theta_k + x_k), T_K = C - 2 sum_{k<=K} w_k.

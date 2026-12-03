@@ -1,6 +1,6 @@
 # Response to review r1
 
-All 15 items addressed. Only text changed, except two docstrings in `P3Lean/T4Assembly.lean` (no statement or proof touched); `P3Lean.T4Assembly` and its dependencies were rebuilt on the build server (build successful, 18325 jobs, 2:00 wall, 7.0 GB peak, axioms of `P3Lean.T4` unchanged: the three standard axioms plus the native_decide axioms).
+All 15 items addressed. Only text changed, except two docstrings in `KeiperLiRunTorus/T4Assembly.lean` (no statement or proof touched); `KeiperLiRunTorus.T4Assembly` and its dependencies were rebuilt on the build server (build successful, 18325 jobs, 2:00 wall, 7.0 GB peak, axioms of `KeiperLiRunTorus.T4` unchanged: the three standard axioms plus the native_decide axioms).
 
 ## MINOR
 1. Stale T4 work-in-progress block removed from README; replaced by a module map stating the chain is connected, uses 22 arcs, and that `Native.lean`, `Core.lean`, `Data.lean` are pilots not imported by `T4`.
@@ -19,4 +19,4 @@ All 15 items addressed. Only text changed, except two docstrings in `P3Lean/T4As
 4. README T7 row: "for all j < 534".
 5. PAPER_SECTION: "not attempted", with the T7 kernel cost as nearest comparison.
 6. PAPER_SECTION: "it does not remove the RH assumption".
-7. README and PAPER_SECTION give both names: `Lean.ofReduceBool` and `P3Lean.T4Cnn.{good,tot_eq}._native.native_decide.ax_1_1`.
+7. README and PAPER_SECTION give both names: `Lean.ofReduceBool` and `KeiperLiRunTorus.T4Cnn.{good,tot_eq}._native.native_decide.ax_1_1`.

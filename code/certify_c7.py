@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Certificate C7 (paper keiper-li-run-torus, step 2 of the P3 bracket): two-phase cover at window L (L = 593), Lemma wb2.
-Spec: math-research research/p3-bracket-step2-plan.md (sections 1, 2, 3).  Base code: certify_c2.py (setup_globals, zero_task, sum logic).
+"""Certificate C7 (this paper): two-phase cover at window L (L = 593), Lemma wb2.
+Spec: Lemma wb2 of this paper.  Base code: certify_c2.py (setup_globals, zero_task, sum logic).
 
 Claim certified (CONDITIONAL ON RH and part (a) of the zero list, like C2): every window of L consecutive indices has both signs of c_n,
 provided (i) the one-phase arcs (C2 logic) cover [v, u + 2 pi] by open arcs with strict overlaps, v and u + 2 pi strictly inside arcs, and
@@ -113,7 +113,7 @@ def m_lower(wk, B, a, b):
     return -a_upper(wk, B), "undecided(-A)"
 
 
-# ---------------------------------------------------------------- globals filled before the Pool forks
+# ---------------------------------------------------------------- globals, filled in main and in each worker by setup_globals
 G = {}
 
 
@@ -323,7 +323,7 @@ def main():
         Wused_u = wb.upper()
     # ---- zero intervals
     t0 = time.time()
-    with Pool(jobs) as pool:
+    with Pool(jobs, initializer=setup_globals, initargs=(zfile,)) as pool:   # works under any start method
         zres = pool.map(zero_task, [range(c, N, NCHUNK) for c in range(NCHUNK)])
     for r in zres:
         if r:
@@ -345,7 +345,7 @@ def main():
         sub = todo[b0:b0 + BATCH]
         tv = [allv[n_][2] for n_ in sub]
         tasks = [([0, 1], tv)] + [([k for k in range(2, N) if k % NCHUNK == c], tv) for c in range(NCHUNK)]
-        with Pool(jobs) as pool:
+        with Pool(jobs, initializer=setup_globals, initargs=(zfile,)) as pool:   # works under any start method
             res = pool.map(sum_task, tasks, chunksize=1)
         Bs = res[0][1]
         for pos_, n_ in enumerate(sub):

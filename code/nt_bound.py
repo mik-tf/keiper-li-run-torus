@@ -1,4 +1,4 @@
-"""Explicit N(T) bound used by C4 (paper 3, T6), in ball arithmetic with exact rational constants.
+"""Explicit N(T) bound used by C4 (T6), in ball arithmetic with exact rational constants.
 
 Source: C. Bellotti and P.-J. Wong (appendix by A. Fiori), "Improved estimates for the argument and zero-counting function
 of the Riemann zeta-function", arXiv:2412.15470 (v2), Theorem 1.1, second estimate. For every T >= e,

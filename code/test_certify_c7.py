@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for certify_c7.py (P3 bracket step 2, step B).  Run where python-flint is installed (the checker needs it):
+"""Tests for certify_c7.py (two-phase cover, Lemma wb2).  Run where python-flint is installed (the checker needs it):
     python3 test_certify_c7.py            (env C7_TMP = work dir, C7_CODE = dir of certify_c7.py, C7_DATA = dir of z2000.json,
                                                       vectors_c2.json, cert_c2_L594.json; defaults: the directory of this file)
 Every broken input must exit non-zero with FAIL and a named reason.  The one-phase regression uses C2's 48 vectors at L = 594 with an empty J.

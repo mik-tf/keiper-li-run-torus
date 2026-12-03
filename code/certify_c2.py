@@ -78,7 +78,7 @@ def fstr(f):
     return f"{f.numerator}/{f.denominator}"
 
 
-# ---------------------------------------------------------------- globals filled before the Pool forks
+# ---------------------------------------------------------------- globals, filled in main and in each worker by setup_globals
 G = {}
 
 
@@ -196,7 +196,7 @@ def main():
         Wused_u = wb.upper()
     # ---- zero intervals: Z sign recheck (parallel, fixed chunks)
     t0 = time.time()
-    with Pool(jobs) as pool:
+    with Pool(jobs, initializer=setup_globals, initargs=(zfile,)) as pool:   # works under any start method
         zres = pool.map(zero_task, [range(c, N, NCHUNK) for c in range(NCHUNK)])
     for r in zres:
         if r:
@@ -217,7 +217,7 @@ def main():
     if todo:
         tv = [vecs[n_] for n_ in todo]
         tasks = [([0], tv)] + [([k for k in range(1, N) if k % NCHUNK == c], tv) for c in range(NCHUNK)]
-        with Pool(jobs) as pool:
+        with Pool(jobs, initializer=setup_globals, initargs=(zfile,)) as pool:   # works under any start method
             res = pool.map(sum_task, tasks, chunksize=1)
         A1s = res[0][1]
         for pos_, n_ in enumerate(todo):
@@ -301,4 +301,5 @@ def main():
           f"chain of {len(chain)} arcs, min strict overlap {min_ov}")
 
 
-main()
+if __name__ == "__main__":   # needed for spawn and forkserver
+    main()

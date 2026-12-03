@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the C1 inputs (exact integers) and the broken-input variants.
 Usage: python3 make_inputs_c1.py FAVOUR.json OUTDIR
-FAVOUR.json is scripts/areaC/results/out_1400_favour.json of the companion (float phases, K=1400, L=584).
+FAVOUR.json is the output of the float-phase search (float phases, K=1400, L=584).
 x_k is rounded to the nearest multiple of 2^-40 (stored as the integer x_k * 2^40).
 T_used is the lower end of T_1400 = C - 2 sum_{k<=1400} w_k (ball over the zero intervals), floored to a multiple of 2^-60."""
 import sys, json
