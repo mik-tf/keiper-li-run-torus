@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4 (2026-12-20)
+
+- Added canonical Page-1 author ORCID, Keywords, and Version/DOI front matter.
+- Refined the abstract, added reference [22] (exact torus run length 590), tightened the Alpöge remark, and removed outline and open-question telegraphing.
+- Added Pandoc captions to all seven tables, inserted prose bridges around Figures 1 to 3, standardized the Concluding remarks heading, updated author formatting in [15], removed a local home-directory path from `lean/README.md`, and rebuilt the PDF.
+- No theorem, proof, constant, or certificate value changes.
+
 ## 1.3.2 (2026-12-02)
 
 - The remark on Alpöge's proof of RH (Section 1, and its note in the Remarks section) now says that, according to [13], RH is machine-checked in Lean but not yet refereed, so T1 to T5, T4' and T5' hold without assuming RH, subject to Alpöge's proof. T6 and the two-sided readings still need LI_theta.

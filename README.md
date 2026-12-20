@@ -1,8 +1,8 @@
 # The longest sign run of Keiper-Li second differences: a torus problem and its dual
 
-Author: Michaël Perreault
+Author: Michaël Perreault (Independent researcher, ORCID https://orcid.org/0009-0003-0017-7658)
 
-Version 1.3.2, 2026-12-03.
+Version 1.4, 2026-12-20.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24517615.svg)](https://doi.org/10.5281/zenodo.24517615)
 
@@ -42,4 +42,4 @@ The two `code/cert_c4_*.json` records are reruns of the shipped `certify_tail_c4
 
 ## Cite as
 
-Perreault, M. The longest sign run of Keiper-Li second differences: a torus problem and its dual, version 1.3.2. https://github.com/mik-tf/keiper-li-run-torus (DOI: [10.5281/zenodo.24517615](https://doi.org/10.5281/zenodo.24517615) (all versions; v1.0 is [10.5281/zenodo.24517616](https://doi.org/10.5281/zenodo.24517616); v1.3.0 is [10.5281/zenodo.24698182](https://doi.org/10.5281/zenodo.24698182); v1.3.1 is [10.5281/zenodo.24711427](https://doi.org/10.5281/zenodo.24711427))). See [CITATION.cff](CITATION.cff).
+Perreault, M. The longest sign run of Keiper-Li second differences: a torus problem and its dual, version 1.4. https://github.com/mik-tf/keiper-li-run-torus (DOI: [10.5281/zenodo.24517615](https://doi.org/10.5281/zenodo.24517615) (all versions; v1.0 is [10.5281/zenodo.24517616](https://doi.org/10.5281/zenodo.24517616); v1.3.0 is [10.5281/zenodo.24698182](https://doi.org/10.5281/zenodo.24698182); v1.3.1 is [10.5281/zenodo.24711427](https://doi.org/10.5281/zenodo.24711427))). See [CITATION.cff](CITATION.cff).

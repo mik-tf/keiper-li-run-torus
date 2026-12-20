@@ -1,7 +1,7 @@
 ---
 title: "The longest sign run of Keiper-Li second differences: a torus problem and its dual"
 author: "Michaël Perreault"
-date: "2026-12-03"
+date: "2026-12-20"
 description: "Assuming the Riemann hypothesis, the longest run of one sign among the second differences of the Li coefficients is at most 592, improving the earlier bound of 621. A companion problem with free phases has value between 589 and 592, where the lower bound also relies on a trusted count of the first 1400 zeros, and it equals the longest run under RH and a further independence hypothesis."
 format: "article"
 toc: false
@@ -16,13 +16,20 @@ header-includes:
   - \newcommand{\Lstr}{L^{*}_{\mathrm{strict}}}
   - \newcommand{\Lclo}{L^{*}_{\mathrm{closed}}}
   - \newcommand{\Lrh}{L_{\mathrm{RH}}}
+  - \floatplacement{figure}{H}
 ---
 
-**Abstract.** Let $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ be the second differences of the Li coefficients. Under the Riemann hypothesis (RH), every run of one sign of $c_n$ has length at most $592$, improving the bound $621$ of a previous paper by the author (certified, conditional on RH). The companion torus problem, in which the phases $n\theta_k$ of the cosines in the zero formula for $c_n$ are replaced by free phases, has value between $589$ and $592$: the upper bound is conditional on RH and uses a certified list of $2000$ zeros, and the lower bound is conditional on RH and on a trusted zero count for the first $1400$ zeros (certified, conditional). Under RH and the independence of $\pi$ and the zero angles over $\mathbb{Q}$ (hypothesis $\mathrm{LI}_\theta$), the torus value equals the longest run of $c_n$ (proved), so the bracket is two-sided for $c_n$ only then. A duality theorem identifies the best weights that depend on the phase of the first zero with a relaxation of the torus problem, and shows that a finite certificate exists exactly above the torus value (proved). Under RH, the trusted zero count and $\mathrm{LI}_\theta$ for the zeros up to height $2\cdot10^5$, runs of $589$ values of each sign occur with positive lower density, using an explicit zero-counting bound of Bellotti and Wong (conditional). The method of the previous paper, which gave runs of $476$ under independence of the first $1400$ angles, cannot give a window of $534$ or more, for any number of listed zeros up to $2000$ (certified). Version 1.2 adds a Lean 4 certificate: the $534$ exclusion (T7) is checked by the Lean kernel at $K=2000$, and the $593$ bound (T4) is checked by the kernel together with $40$ `native_decide` axioms, under the hypotheses that each zero lies in its certified interval and that the displayed tail bound holds (Appendix C, which also lists the inputs trusted outside Lean). Version 1.3 lowers the upper bound from $593$ to $592$ by a cover that conditions on the phases of the first two zeros instead of the first one (Lemma \ref{lem:wb2}, T4$'$ and T5$'$, certified in ball arithmetic by C7 and in exact rational arithmetic by C8, conditional on RH); Lean covers T7 and T4, not T4$'$. Version 1.3.2 corrects two statements of version 1.3.1; see the Version history.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** Let $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ be the second differences of the Li coefficients. We formulate a companion torus problem in which the phases $n\theta_k$ in the zero formula for $c_n$ under the Riemann hypothesis (RH) are replaced by free phases on $\mathbb{T}^\infty$, proving the sandwich and reduction relations (T1) and a convex duality theorem identifying optimal first-phase-conditioned weights with a disc relaxation (T2, using standard separating-hyperplane and second-order cone duality). Under RH we certify that every sign run of $c_n$ has length at most $592$ (T4$'$, via a two-phase cover Lemma \ref{lem:wb2} certified in ball arithmetic by C7 and in exact rational arithmetic by C8, improving both the earlier $621$ of [2] and the one-phase $593$ bound T4) and that the torus value satisfies $589\le\Lstr\le\Lclo\le592$ (T5$'$, with the lower bound T3 conditional on RH and Arb's count of the first $1400$ zeros). Under RH and the angle-independence hypothesis $\mathrm{LI}_\theta$, $\Lrh=\Lstr$; under RH, the zero count, and $\mathrm{LI}_\theta(2\cdot10^5)$, runs of $589$ values of each sign occur with positive lower density, using an explicit zero-counting bound of Bellotti and Wong (T6). We also certify that the robust-tail method of [2] cannot reach window $534$ for $K\le2000$ (T7). A subsequent paper [22] closes the torus bracket $[589,592]$ to the exact value $590$; the torus formulation (T1), convex duality (T2), and robust-tail limit (T7) remain this paper's standalone contributions. A companion Lean 4 development (Appendix C) kernel-checks T7 at $K=2000$ using standard axioms only and verifies the arithmetic of T4 ($593$) using $40$ `native_decide` axioms with zero-interval and tail-bound hypotheses entered as inputs, while T4$'$ ($592$) is not formalized in Lean and rests on C7 and C8.
+
+**Keywords.** Keiper-Li coefficients; Li criterion; Riemann hypothesis; second differences; sign runs; torus problem; convex duality; interval arithmetic; computer-assisted proof.
+
+*Version 1.4, 2026-12-20. DOI: https://doi.org/10.5281/zenodo.24517615 (concept DOI).*
 
 ```{=latex}
 \begingroup\small
-Version 1.3.2. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The accompanying code is MIT-licensed.
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The accompanying code is MIT-licensed.
 \par\endgroup
 ```
 
@@ -55,7 +62,7 @@ The bare phrase "linear independence" is never used below without one of these n
 **Results.** Section 2 defines the torus problem. We write $\Lstr$ and $\Lclo$ for the longest window on which $F_x>0$, respectively $F_x\ge0$, over the whole torus, and $\Lrh$ for the longest run of $c_n$.
 
 | Result | Statement | Hypotheses | Label |
-|-----|--------------------------------------|----------------|-----------|
+|--------|--------------------------------------|----------------|-----------|
 | T1 | $\Lrh\le\Lstr\le\Lclo$; $\Lstr$ lies between three finite problems in which the unlisted zeros are adversarial, favourable or aligned (Section 2); $\Lrh=\Lstr$ | RH; for the equality also $\mathrm{LI}_\theta$ | proved |
 | T2 | duality (Section 3): fixed weights certify nothing; the best weights that depend on the first phase match a relaxation of the torus problem; a finite certificate exists exactly above $\Lclo$ | the model of Section 2 only (RH, to define $F$; none of the zero list) | proved |
 | T3 | $\Lstr\ge589$, so no argument that treats the phases as unknown proves a bound of $588$ | RH; part (b) of the zero list (Arb's zero count, trusted) | certified (C1), conditional |
@@ -66,13 +73,13 @@ The bare phrase "linear independence" is never used below without one of these n
 | T6 | runs of $589$ values of each sign, of positive lower density | RH; part (b); $\mathrm{LI}_\theta(2\cdot10^5)$ | conditional, tail certified (C4) |
 | T7 | the robust-tail problem (the method of Theorem C of [2]; the unlisted zeros are adversarial) has no window of $534$ for $K\le2000$ (Section 6) | none for the $K$-zero model; RH and part (b) for the true zeros | certified (C3) |
 
+: Summary of main results, hypotheses, and verification labels.
+
 Here T4 improves Theorem A of [2] from $622$ to $594$ with the same hypothesis, and T4$'$ improves it again to $593$ (Section 5); T4 and T5 are kept, since T4 is what the Lean certificate checks, and T4$'$ and T5$'$ are the upper bounds to quote. The lower bound in T3 and T5 is a statement about $F_x$ on the torus; for the sequence $c_n$ it is a lower bound only under $\mathrm{LI}_\theta$, because RH alone does not say that the phases $n\theta_k$ come near the point we use.
 
 **What is new, and what is not.** A search of arXiv (title, abstract and metadata, 30 November 2026), zbMATH Open (30 November 2026), OpenAlex (30 November 2026) and the Lean forum archive (to 25 October 2026), with terms on the Keiper-Li coefficients, second differences, sign changes, almost periodic functions, duality and tori, found no earlier work, other than [2], on runs of the second differences of the Li coefficients. In that sense the bracket T5$'$, the numbers $593$ and $592$, the duality T2 in the form stated, and T7 are new. The weak duality behind T2 and the comb of weights are classical in mechanism. Haraux [5] proves the continuous-time analogue of bounded run length for almost periodic functions of mean zero, and Kozma and Oravecz [6] use an iterated two-point averaging comb for such problems, the method closest to ours. Logan's problems on eventually one-signed positive definite bandlimited functions, as stated by Gorbachev, Ivanov and Tikhonov [7], are a continuous cousin. Gilbert and Smyth [8] determine, for integer frequencies $1,\dots,n$ and free coefficients, the longest interval on which a zero-mean cosine polynomial is nonnegative; this does not cover fixed real frequencies and fixed amplitudes. The reduction from independence to the torus is the Kronecker-Weyl route of Rubinstein and Sarnak [9]. For [8] we rely on its abstract, for [9] on [10], and for Logan's papers on [7]; we prove the step we need directly. The convex analysis in T2 is textbook [4, §2.5.1, §4.4.2, §5.2.2]; we claim only the formulation. For rigour by interval arithmetic after a floating-point optimisation there is a precedent in Chirre, Gonçalves and de Laat [11], on a different problem.
 
-**Remark (Alpöge).** On 20 November 2026 Alpöge [12] announced a proof of the Riemann hypothesis, together with a Lean 4 [19] formalization. The Lean FRO and Mathlib Initiative [13] report that the formal proof was checked by the Lean kernel and by independent third-party checkers, so, according to [13], the formal proof of RH has passed those checks. It is not yet refereed: as of 2 December 2026 the proof has not been peer reviewed; a written proof of RH, following Alpöge's construction and claiming to be complete, not refereed, was posted on 27 November [21], and we have not checked it. Subject to Alpöge's proof, T1 to T5, T4$'$ and T5$'$ hold without assuming RH. T6 still needs $\mathrm{LI}_\theta(2\cdot10^5)$, which the result does not supply, and so do the equality in T1 and the two-sided reading of T5 and T5$'$ for $c_n$.
-
-**Outline.** Section 2 defines the torus problem and proves T1. Section 3 proves the duality T2. Section 4 states the alignment lemma and proves T3 from certificate C1. Section 5 proves T4 and T5 and then, with a cover that conditions on two phases, T4$'$ and T5$'$ (Lemma \ref{lem:wb2}, certificates C7 and C8), Section 6 proves T6 and T7, Section 7 gives the numerical evidence and Section 8 open questions. Appendix A states each certificate inequality and Appendix B the reproduction. Appendix C describes the Lean 4 check.
+**Remark (Alpöge).** In November 2026, Alpöge [12] announced a proof of the Riemann hypothesis with a Lean 4 [19] formalization checked by the Lean kernel and independent checkers [13], followed by a draft written account [21]. These materials have not been peer reviewed and are not checked here; every theorem in this paper is proved conditionally on RH as stated and does not rely on them.
 
 # The torus problem {#sec.torus}
 
@@ -338,6 +345,8 @@ No floating-point number enters a decision. The certified outcome (the record of
 | tail allowance | $W\le8.847\cdot10^{-4}$ |
 | cost | $5.5$ s on $4$ processes, main-process peak memory about $37$ MiB |
 
+: Certified outcome of certificate C2 for window length 594.
+
 The number $\rho$ is evaluated at the arc centre. The condition that makes the arc valid is $R(\phi)=\rho/\cos(\phi-\phi_0)<1$, and its supremum over the arc is not computed; it is not needed, since the cover only uses the open arcs defined by $R<1$. The overlaps are strict, and $48$ vectors are used where $22$ suffice: removing one or two vectors still passes, removing four consecutive ones leaves a gap (see broken inputs below), so the cover is not tight in the number of vectors. Vectors truncated to $593$ weights fail (one has $\rho\ge1.00054$); this says only that these vectors do not exclude $593$.
 
 ```{=latex}
@@ -398,7 +407,7 @@ certificate: papers/keiper-li-run-torus/code/cert_c1_torus589.json, papers/keipe
 
 **An independent check (C5).** A second implementation recomputes the C1 and C2 quantities in floating point, without Arb, from the stored inputs. It is a plausibility check, not a proof; its comparison with the certified values is in Appendix B. The second check of T4 is exact: C6 is an independent implementation of the C2 inequality in exact rational arithmetic that shares no code with C2. It uses the same zero list and weight vectors as inputs and does not repeat the part (a) check.
 
-**Two phases: window $593$.** Lemma \ref{lem:wb} conditions on the phase $x^*_1$ of one zero. At window $593$ the one-phase ratios reach $1$ near $x_1\approx4.2$: a floating-point linear program gives one-phase optima slightly above $1$ at six of the phases $x_1=2\pi k/512$, namely $k=339,340,341,344,345,346$ (largest $1.000138$, numerical). Numerically, the device of C2 does not reach $593$ there. We condition on the phases of the first two zeros instead, on a short arc of $x_1$ only. This is route (i) of the Remarks, and this route gives T4$'$.
+**Two phases: window $593$.** Lemma \ref{lem:wb} conditions on the phase $x^*_1$ of one zero. At window $593$ the one-phase ratios reach $1$ near $x_1\approx4.2$: a floating-point linear program gives one-phase optima slightly above $1$ at six of the phases $x_1=2\pi k/512$, namely $k=339,340,341,344,345,346$ (largest $1.000138$, numerical). Numerically, the device of C2 does not reach $593$ there. We condition on the phases of the first two zeros instead, on a short arc of $x_1$ only. This two-phase conditioning route gives T4$'$.
 
 For $\beta$ as above and $B_k=B(\theta^*_k)$, put $\phi_k=-\arg B_k-\pi$ (any value if $B_k=0$) and
 $$
@@ -457,6 +466,8 @@ Since $\mathbb{T}=J\cup[v,u+2\pi]$, every pair $(x^*_1,x^*_2)$ is then in a one-
 | boxes certified | all $640$ |
 | tail allowance | $W\le8.847\cdot10^{-4}$ |
 | cost | $60.7$ s on $2$ processes, main-process peak memory about $45$ MiB |
+
+: Certified outcome of certificate C7 for window length 593.
 
 The arcs are the delicate part: the largest arc ratio is within $1.4\cdot10^{-4}$ of $1$, and the overlaps are $1.8\cdot10^{-3}$ rad, about ten times smaller than for C2. The margin $6.86\cdot10^{-6}$ is a lower bound of $\mathcal{M}$ in the units of the weighted sum, not a gap between ratios; the weights $\beta$ are integers over $2^{50}$, scaled so that the largest entry is $1$, and the margin is in that scaling. The boxes have ratio at most $0.98116$ and margin at least $9.34\cdot10^{-4}$.
 
@@ -558,6 +569,8 @@ The minimum is at $j=246$ (certified). Conservative reading choices: the lower e
 | $5\cdot10^5$ | passes, margin $3.908\cdot10^{-5}$ | $7.821\cdot10^{-6}$ | $\ge10^{-2921530}$ |
 | $10^6$ | passes, margin $4.646\cdot10^{-5}$ | $4.131\cdot10^{-6}$ | $\ge10^{-6105629}$ |
 
+: Certificate C4 tail bounds and density lower bounds by height $\Gamma$.
+
 We use $\Gamma=2\cdot10^5$, the smallest of the four values tried that passes; the threshold $T(\Gamma)<2.736\cdot10^{-5}$ is about half the C1 margin $5.472\cdot10^{-5}$ (the C4 margin is roughly the C1 margin minus $T(\Gamma)(1+\cos)$ at the minimising $j$, and the cosine at $j=246$ is $0.9997$), and $1.810\cdot10^{-5}$ is below it; at $\Gamma=10^5$, $T(\Gamma)$ is above it and the margin is negative. The margin $1.854\cdot10^{-5}$ is $34\%$ of the margin of C1. For the earlier window $584$ the same certificate passed already at $\Gamma=10^5$ (margin $5.658\cdot10^{-7}$), and that record is kept; the longer window needs a larger $\Gamma$ because its margin is smaller. At $\Gamma=2\cdot10^5$: $K'\le298204$, $r=m^-/C\ge4.01379\cdot10^{-4}$.
 
 ```{=latex}
@@ -608,6 +621,8 @@ certificate: papers/keiper-li-run-torus/code/cert_c3_K2000.json, papers/keiper-l
 | $2000$ | $0.9918$ | $0.9571$ | $72$ s |
 | $1400$ | $0.9410$ | $0.9063$ | $64$ s |
 
+: Certified ratios for certificate C3 at window length 534.
+
 Both are below $1$, so $L_c(2000)<534$ (and $L_c(1400)<534$, which also follows from $K=2000$ and monotonicity). For $K<2000$, T1(a) (monotonicity of $L_c$, which uses only $T_{K+1}=T_K-a_{K+1}$) gives $L_c(K)\le L_c(2000)\le533$.
 ```{=latex}
 \end{proof}
@@ -633,6 +648,8 @@ Everything in this section is floating point or heuristic unless a certificate l
 | favourable tail | $2000$ | $552$ | $9.7\cdot10^{-4}$ (numerical) |
 | robust tail | $1400$ | $477$ | $2.9\cdot10^{-5}$ (numerical) |
 | robust tail | $2000$ | $489$ | $5.5\cdot10^{-6}$ (numerical) |
+
+: Summary of floating-point primal searches and certified aligned windows.
 
 The robust-tail searches reach $477$ at $K=1400$ and $489$ at $K=2000$. These sit below the certified upper bound $533$ of C3 for the robust-tail problem, and the gap $489$ to $533$ (at $K=2000$) is open in the robust model, as is the gap $589$ to $592$ in the full problem (T5$'$). A search that stops is evidence only about that search.
 
@@ -661,6 +678,8 @@ The robust-tail searches reach $477$ at $K=1400$ and $489$ at $K=2000$. These si
 Here in Figure {number} we see 48 short blue U-shaped curves along a phase axis from 0 to 2 pi, each dipping to a value between 0.97 and 0.995 and rising to 1 at both ends, under a dashed red horizontal line at 1. Neighbouring curves overlap, so together they cover the whole axis.
 -->
 
+On the primal side, Figure \ref{fig:c1margin} plots the aligned-tail margin curve of certificate C1 over the $589$-index window, highlighting the narrowest point at $j=246$.
+
 ```{=latex}
 \begin{figure}[H]\centering
 \definecolor{fgblue}{RGB}{31,90,166}
@@ -682,6 +701,8 @@ Here in Figure {number} we see 48 short blue U-shaped curves along a phase axis 
 <!-- audio-description
 Here in Figure {number} we see a blue curve for j from 0 to 588 that stays above a dashed red line at zero. It rises to about 0.02 near the two ends and wiggles low in the middle, and the closest approach to zero is circled at j equal to 246, with margin 5.47 times ten to the minus five.
 -->
+
+To place the primal, dual, and robust-tail bounds on a common scale, Figure \ref{fig:bracket} collects the certified values and floating-point search benchmarks against the truncation level $K$.
 
 ```{=latex}
 \begin{figure}[H]\centering
@@ -711,15 +732,15 @@ Here in Figure {number} we see a blue curve for j from 0 to 588 that stays above
 Here in Figure {number} we see run length against the number of zeros K, from 1000 to 2300. At K equal to 1400 two blue dots sit at 476 and 589. At K equal to 2000 a red triangle sits at 592. Grey squares at 533 sit at both K; open circles sit at 477 for K equal to 1400 and 489 for K equal to 2000.
 -->
 
-# Remarks {#sec.remarks}
+Together, Figures \ref{fig:c2arcs} through \ref{fig:bracket} summarize the separation between the robust-tail ceiling at $533$ and the torus bracket $[589,592]$ established in this paper.
 
-**What is open.** The width of the bracket $589\le\Lstr\le\Lclo\le592$ (T5$'$) is open: four values. We never call the bracket closed. For $c_n$ itself, the lower bound $589\le\Lrh$ needs $\mathrm{LI}_\theta$ (T1, T5, T5$'$), and the sharper reading $\Lrh=\Lstr$ needs it too.
+# Concluding remarks {#sec.concluding}
 
-**What would close it.** Three routes. (i) Condition on two phases instead of one: the dual of T2 weights by the first phase only, and using the first two zeros as free parameters shrinks the largest ratio the cover has to beat, at the price of a two-dimensional cover on a short arc of $x_1$. This is the route that worked: it moved the upper bound from $593$ to $592$ (Lemma \ref{lem:wb2}, T4$'$, C7 and C8). One numerical observation (float, not a certificate): on the $640$ grid points of $J\times\mathbb{T}$ at window $593$ the two-phase worst ratio is about $0.981$, while the one-phase ratios are just above $1$ near $x_1\approx4.2$. Windows $592$ to $590$ are under study and we claim nothing about them. Routes (ii) and (iii) are not done. (ii) A semidefinite relaxation of the torus problem, in the spirit of [11], which would give a certificate for windows below $593$ if the relaxation is tight enough; we have not tried it. (iii) Longer primal searches with the favourable and aligned tails at $K=2000$, which could lift the certified lower bound above $589$ through a new instance of C1; the favourable-tail search at $K=2000$ reached $552$ and the aligned-tail push at $K=2000$ reached $589$ with float margin $5.0\cdot10^{-5}$, not certified (numerical).
+**Status of the bracket.** Within this paper, Theorem T5$'$ narrows the torus value to $589\le\Lstr\le\Lclo\le592$. A subsequent paper [22] closes this bracket to the exact value $\Lstr=\Lclo=590$. The torus formulation and sandwich relations (T1), the convex duality theorem (T2), and the robust-tail limit $L_c(K)\le533$ for $K\le2000$ (T7) remain this paper's standalone contributions. For the sequence $c_n$ itself, transferring any torus lower bound to $\Lrh$ still requires $\mathrm{LI}_\theta$ (T1, T5, T5$'$).
 
-**Prior art.** Prior art and what is new are in Section 1. We make no claim of novelty for weak duality, for the cone program step, or for the convex analysis, which are classical [4]. The closest earlier methods are the almost periodic argument of Haraux [5] and the iterated averaging comb of Kozma and Oravecz [6].
+**Relation to duality and two-phase covers.** Moving the upper bound from $593$ to $592$ required going beyond the first-phase dual of T2 by conditioning on the first two phases on a short arc $J$ of $x_1$ (Lemma \ref{lem:wb2}, T4$'$, C7, and C8). On the $640$ grid points of $J\times\mathbb{T}$ at window $593$, the two-phase worst ratio is about $0.981$ (numerical), whereas one-phase ratios reach slightly above $1$ near $x_1\approx4.2$. Semidefinite relaxations in the spirit of [11] and larger aligned-tail searches beyond $K=2000$ (where the aligned-tail push at $K=2000$ reached $589$ with float margin $5.0\cdot10^{-5}$, numerical, and the favourable-tail search reached $552$) were not pursued in this paper.
 
-**Alpöge.** The remark in Section 1 on the reported formal proof of RH, checked by the Lean kernel, applies: subject to Alpöge's proof, RH is removed from T1 to T5, T4$'$ and T5$'$, but $\mathrm{LI}_\theta$ is not.
+**Prior art.** Section 1 reviews related literature. Weak duality, the second-order cone formulation, and the separating-hyperplane argument in T2 are standard convex analysis [4]; the closest earlier oscillation methods are the almost periodic argument of Haraux [5] and the iterated averaging comb of Kozma and Oravecz [6].
 
 # Code and data {#sec.code .unnumbered}
 
@@ -799,6 +820,8 @@ The middle term is $\int_\Gamma^\infty M(t)\,2t^{-3}dt$. The script `nt_bound.py
 | C8 | a gap or an overlap of one unit ($2^{-40}$) between boxes, or one box deleted | fails: tiling gap or overlap |
 | C8 | boxes with $x_1$ mirrored, or a box given the vector of an arc far away | fails: lower end of $\mathcal{M}$ not positive |
 
+: Summary of broken-input checks for certificates C1 to C4, C7, and C8.
+
 The C7 and C8 rows come from the test files `test_certify_c7.py` (needs python-flint) and `test_c8.py` (pure Python) in `code/`, which a reader can rerun; they use synthetic inputs of the same format (C7: the $48$ vectors of C2 with $L=594$ as a regression and as the source of the boxes; C8: four zeros and unit weights) and also check that the unbroken control inputs pass. Each broken input must stop with a named reason, as listed. We did not rerun them for this version of the text.
 
 Three inputs that we tried do **not** fail and are not valid broken inputs. On the window-$584$ phases (not rerun at $589$), moving the phase of the first zero by $0.01$ leaves the C1 margin positive ($5.29\cdot10^{-5}$), since the margin has slack. Removing one or two vectors from C2 still passes, since the arcs are redundant ($3.22$ coverings of the circle on average); removing $4$, $6$ or $8$ consecutive vectors gives the same gap. Mild changes to vector $0$ of C2 (first $40$ weights zeroed, a shift by one, alternate weights times $0.99$, reversed order) still pass.
@@ -855,7 +878,7 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November and Dece
 
 [14] H. Weyl, *Über die Gleichverteilung von Zahlen mod. Eins*, Math. Ann. 77 (1916), 313-352.
 
-[15] C. Bellotti and P.-J. Wong, *Improved estimates for the argument and zero-counting function of the Riemann zeta-function*, with an appendix by A. Fiori, Math. Comp. (published online 14 November 2025), https://doi.org/10.1090/mcom/4133; arXiv:2412.15470 (v2, 2025), Theorem 1.1 (numbering of the arXiv version).
+[15] C. Bellotti and Peng-Jie Wong, *Improved estimates for the argument and zero-counting function of the Riemann zeta-function*, with an appendix by A. Fiori, Math. Comp. (published online 14 November 2025), https://doi.org/10.1090/mcom/4133; arXiv:2412.15470 (v2, 2025), Theorem 1.1 (numbering of the arXiv version).
 
 [16] F. Johansson et al., *python-flint*, Python bindings for FLINT and Arb, version 0.9.0, https://github.com/flintlib/python-flint
 
@@ -869,7 +892,11 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November and Dece
 
 [21] B. Liu, *On a complete written proof of the Riemann Hypothesis*, preprint, arXiv:2611.38136 (v1, 27 November 2026), not peer reviewed, https://arxiv.org/abs/2611.38136 (accessed 2 December 2026).
 
+[22] M. Perreault, *The longest sign run of Keiper-Li second differences is exactly 590*, 2026, Zenodo, https://doi.org/10.5281/zenodo.24982612 (concept DOI, all versions); code at https://github.com/mik-tf/keiper-li-exact-run-length.
+
 # Version history {#sec.history .unnumbered}
+
+**Version 1.4 (20 December 2026).** Added canonical Page-1 author ORCID, Keywords, and Version/DOI front matter, refined the abstract and added reference [22] noting closure of the torus bracket $[589,592]$ to $590$, tightened the Alpöge remark, removed outline and open-question telegraphing, added Pandoc captions to all seven tables and prose bridges around Figures 1 to 3, standardized the Concluding remarks heading, updated author formatting in [15] for bibliographic verification, pinned figures in place, removed a local home-directory path from `lean/README.md`, and rebuilt the PDF. No theorem, proof, constant, or certificate value changes.
 
 **Version 1.3.2 (2 December 2026).** Earlier versions, up to 1.3.1, made two statements that were not correct, and this version withdraws them. The results table gave the hypotheses of T2 as "none beyond the model", but the model of Section 2 uses RH to define $F$. Appendix C said that, apart from the `native_decide` axioms and the generated data files, "nothing else is trusted beyond the kernel and Mathlib"; that list omitted the containment of the paper's zero intervals in the Lean boxes (checked by a Python `assert`, not in Lean) and the identity of `thetaOf` with $2\arctan(1/(2\gamma_k))$ (stated, not proved in Lean). The identity of `thetaOf` is also used in the Lean statement of T7, and Appendix C now lists it there. No theorem or certificate changes. The remark on Alpöge's proof now says that, according to [13], RH has a formal proof checked in Lean but not yet refereed, so T1 to T5, T4$'$ and T5$'$ hold without assuming RH, subject to Alpöge's proof; T6 and the two-sided readings still need $\mathrm{LI}_\theta$. It cites the written proof [21], which follows Alpöge's construction and which we have not checked. The abstract points to Appendix C for the inputs trusted outside Lean, and reference [12] gives the note's length as 4 pages (page count corrected). The certificate scripts for C2 and C7 ran only with the fork start method of Python multiprocessing; they now run under any start method, with identical results. Run times and memory figures in the text now equal the run records. The certificates C1 to C4, C7 and C8 were rerun on 2 December 2026 with the start-method fix; all results are identical. C5 and C6 were not rerun. Notation: $\gamma_E$, $T_{\mathrm{used}}$ and `OUT` are defined at first use; the error term is $\varepsilon(t)$ and the C3 phase is $\psi$. Smaller corrections, without changing any theorem or certificate result: the heading of the paragraph on $\mathrm{LI}_\theta(1400)$ alone now names the C1 phases it is about; the abstract's conditions are restated in the README and the Zenodo description; two certified upper ends are rounded up ($0.9410$, $0.9063$), the largest C2 $\rho$ is labelled as at most $0.99508$, and the certified smallest C2 overlap is rounded down ($0.01708$); the density bound at $\Gamma=2\cdot10^5$ is written $10^{-1161087}$, as in its run record; the description of the input of the second C2 failure is corrected to one zeroed weight; the sourcing sentence for [8] and the pointers into [2] and [4] are corrected; the novelty sentence names [2]; the lead-in to the broken inputs says which inputs ship; a sentence says that the scripts and logs of the floating-point searches are not shipped; and references [6], [7], [11] and [15] are completed.
 

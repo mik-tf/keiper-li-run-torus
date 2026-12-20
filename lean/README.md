@@ -38,7 +38,7 @@ All builds run on the build server (the build user), never on the desktop. Sync 
 `rsync -a -e "ssh -i <key>" --exclude .lake lean/ <user>@<build-host>:<build-dir>/`
 (never `--delete-excluded`), then on the build server:
 ```
-. ~/.elan/env; cd <build-dir>
+# ensure elan/lake is on PATH, then from <build-dir>:
 python3 -I gen534.py --all        # optional: regenerates N534Cert, N534Chain, N534C00..C19 (about 2 min)
 LEAN_NUM_THREADS=3 nice -n 19 systemd-run --user --scope -p CPUWeight=50 -p MemoryMax=12G -p MemorySwapMax=0 \
   /usr/bin/time -v lake build KeiperLiRunTorus.N534Tail     # repeat for N534Cert N534Chain N534AsmGen N534C00 ... N534C19 N534Assembly
